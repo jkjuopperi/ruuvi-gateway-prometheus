@@ -8,7 +8,7 @@ exports Ruuvi sensor data from Bluetooth LE to Prometheus.
 
 ## Usage
 
-The service binds listen address to `:9521` by default.
+The service binds listen address to `:9090` by default.
 
 For usage with Grafana, see [grafana-example-dashboard.json](./grafana-example-dashboard.json).
 
@@ -19,7 +19,7 @@ For example:
 ```yaml
   - job_name: 'ruuvi-prometheus'
     static_configs:
-      - targets: ['ruuvi-prometheus:9521']
+      - targets: ['ruuvi-gateway-prometheus:9090']
     metric_relabel_configs:
       # ... id and name relabel config for each sensor
       - source_labels: ['device']
